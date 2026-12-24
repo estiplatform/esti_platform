@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-ink: #000000;
+  --color-body: #2b2e36;
+  --color-quiet: #646a78;
+  --color-line: #e2e5eb;
+  --color-ground: #f3f4f7;
+  --color-cobalt: #2342e0;
+  --color-cobalt-soft: #e9edff;
+  --color-marker: #ffe04a;
+  --color-ok: #11693f;
+  --color-ok-soft: #e2f5ea;
+  --color-warn: #8a5200;
+  --color-warn-soft: #fff1d6;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdeae8;
+  --shadow-panel: 0 1px 2px rgb(16 20 40 / .05), 0 10px 28px -14px rgb(16 20 40 / .14);
+  --shadow-lift: 0 2px 4px rgb(16 20 40 / .06), 0 22px 48px -18px rgb(16 20 40 / .28);
+}
+
+@layer base {
+  body { background: var(--color-ground); color: var(--color-body); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { color: var(--color-ink); font-stretch: 112%; font-weight: 680; letter-spacing: -.012em; line-height: 1.2; text-wrap: balance; }
+  button:not(:disabled), [role=button], select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 2px; }
+}
+
+@utility field {
+  width: 100%; border-radius: 8px; border: 1px solid #cdd2dc; background: #fff; padding: 8px 11px; color: var(--color-ink);
+  transition: border-color .15s, box-shadow .15s;
+  &:focus { outline: none; border-color: var(--color-cobalt); box-shadow: 0 0 0 3px var(--color-cobalt-soft); }
+  &::placeholder { color: #8a90a0; }
+}
+@utility cell {
+  width: 100%; border-radius: 6px; border: 1px solid transparent; background: transparent; padding: 4px 6px; color: var(--color-ink);
+  &:hover { border-color: #cdd2dc; background: #fff; }
+  &:focus { outline: none; border-color: var(--color-cobalt); background: #fff; box-shadow: 0 0 0 3px var(--color-cobalt-soft); }
+}
+@utility panel { background: #fff; border-radius: 14px; box-shadow: var(--shadow-panel); }
+
+.mark { fill: var(--color-marker); mix-blend-mode: multiply; transform-box: fill-box; transform-origin: left; animation: swipe .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes swipe { from { transform: scaleX(0); } }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

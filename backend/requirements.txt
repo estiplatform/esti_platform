@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
+pymupdf
+openpyxl
+python-docx
+rapidfuzz
+fastembed
+rapidocr
+onnxruntime
+numpy
+pytest
