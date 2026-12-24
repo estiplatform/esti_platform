@@ -5,12 +5,15 @@ Run with .tools/train/venv:  python train.py <base model folder> <data folder> <
 """
 import json
 import math
+import os
 import random
 import sys
 import time
 from pathlib import Path
 
-import torch
+# Nothing is downloaded while training. The online speed-ups do not run on Windows anyway.
+os.environ.update(USE_HUB_KERNELS="NO", HF_HUB_OFFLINE="1")
+import torch  # noqa: E402
 import torch.nn.functional as F
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
