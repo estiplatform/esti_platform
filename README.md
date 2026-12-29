@@ -8,11 +8,7 @@ It runs on your own computer. Your tender files stay in the `data` folder. Only 
 
 You need [Node.js](https://nodejs.org) 20.19 or newer (the LTS version is fine) and an OpenAI API key from [platform.openai.com](https://platform.openai.com). OpenAI bills API use to that account. A ChatGPT subscription is separate.
 
-**Windows:** download this project, then double-click `start-windows.bat`.
-
-**Mac:** double-click `start-mac.command`.
-
-**Any computer, in a terminal:**
+In a terminal:
 
 ```
 git clone https://github.com/estiplatform/esti_platform.git
@@ -60,4 +56,4 @@ npm run build   # production build in dist
 - `src/platform`: the same app runs on the local server or as a Claude artifact
 - `server`: Express server, file storage and the connection to OpenAI
 
-To use other models, copy `.env.example` to `.env` and change the model names.
+You can also keep the key in a file called `.env` in the main folder, as `OPENAI_API_KEY=sk-...`. It is used instead of the key saved in Settings. To use other models, add `ESTI_OPENAI_MODEL`, `ESTI_OPENAI_MODEL_QUICK` or `ESTI_OPENAI_MODEL_COMPLEX` to the same file. Restart Esti after changing it.
