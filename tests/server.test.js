@@ -1,0 +1,13 @@
+import assert from "node:assert/strict"; import { mkdtempSync, rmSync } from "node:fs"; import http from "node:http"; import os from "node:os"; import path from "node:path"; import { after, before, test } from "node:test";
+import { createApp } from "../server/index.js";
+let srv, base, dir;
+before(async () => { dir = mkdtempSync(path.join(os.tmpdir(), "esti-")); process.env.ANTHROPIC_API_KEY = "sk-ant-test"; srv = createApp({ data: dir, ai: async ({ onDelta }) => { onDelta("hel"); onDelta("lo"); return { text: "hello", sources: [] }; } }).listen(0, "127.0.0.1"); await new Promise(r => srv.on("listening", r)); base = `http://127.0.0.1:${srv.address().port}`; });
+after(() => { srv.close(); rmSync(dir, { recursive: true, force: true }); });
+const J = (m, p, b) => fetch(base + p, { method: m, headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
+
+test("records are saved, merged, listed and deleted", async () => { await J("PUT", "/api/db?p=tenders/a", { name: "One", auto: { x: 1 } }); await J("PATCH", "/api/db?p=tenders/a", { auto: { y: 2 } }); assert.deepEqual(await (await fetch(base + "/api/db?c=tenders")).json(), [{ name: "One", auto: { x: 1, y: 2 }, id: "a" }]); await fetch(base + "/api/db?p=tenders/a", { method: "DELETE" }); assert.deepEqual(await (await fetch(base + "/api/db?c=tenders")).json(), []); });
+test("paths cannot leave the data folder", async () => { for (const p of ["../x/y", "tenders/..", "a/%2e%2e", "/etc/passwd"]) assert.equal((await J("PUT", "/api/db?p=" + p, {})).status, 400); assert.equal((await fetch(base + "/api/files/..%2fconfig.json")).status, 400); });
+test("files come back byte for byte", async () => { const b = new Uint8Array([1, 2, 0, 255]); const { id } = await (await fetch(base + "/api/files", { method: "POST", headers: { "content-type": "application/octet-stream", "x-file-name": "a.pdf" }, body: b })).json(); assert.deepEqual(new Uint8Array(await (await fetch(base + "/api/files/" + id)).arrayBuffer()), b); });
+test("other websites and other hosts are refused", async () => { assert.equal((await fetch(base + "/api/status", { headers: { origin: "https://evil.example" } })).status, 403); const code = await new Promise(r => http.get(base + "/api/status", { headers: { host: "evil.example" } }, x => r(x.statusCode))); assert.equal(code, 403); });
+test("Claude's answer is streamed", async () => { const l = (await (await J("POST", "/api/ai", { input: "hi" })).text()).trim().split("\n").filter(Boolean).map(x => JSON.parse(x)); assert.equal(l[0].delta, "hel"); assert.equal(l.at(-1).text, "hello"); });
+test("the key is never sent back", async () => assert.ok(!(await (await fetch(base + "/api/status")).text()).includes("sk-ant")));
