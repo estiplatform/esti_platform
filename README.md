@@ -2,11 +2,11 @@
 
 Esti turns a construction tender package into a priced BOQ. You add the drawings (PDF), specifications, price form and any takeoff you already have. Esti lists the work, measures it, prices every line for Canada and North America, and gives you Excel and Word files.
 
-It runs on your own computer. Your tender files stay in the `data` folder. Only the parts the AI needs to read are sent to the company you choose, Anthropic (Claude) or OpenAI.
+It runs on your own computer. Your tender files stay in the `data` folder. Only the parts the AI needs to read are sent to OpenAI.
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 20.19 or newer (the LTS version is fine) and an API key from Anthropic ([platform.claude.com](https://platform.claude.com)) or OpenAI ([platform.openai.com](https://platform.openai.com)). You pay that company for API use. A Claude or ChatGPT subscription is separate.
+You need [Node.js](https://nodejs.org) 20.19 or newer (the LTS version is fine) and an OpenAI API key from [platform.openai.com](https://platform.openai.com). OpenAI bills API use to that account. A ChatGPT subscription is separate.
 
 **Windows:** download this project, then double-click `start-windows.bat`.
 
@@ -21,7 +21,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:4310, go to **Settings**, choose Claude or OpenAI and paste your API key. Then open **Tenders**, add a tender, drop in the files and press **Build my estimate**.
+Open http://localhost:4310, go to **Settings**, paste your OpenAI API key. Then open **Tenders**, add a tender, drop in the files and press **Build my estimate**.
 
 ## How the estimate is made
 
@@ -58,6 +58,6 @@ npm run build   # production build in dist
 - `src/pages`, `src/components`: the React interface
 - `src/engine`: takeoff, pricing, prompts, Excel and Word files
 - `src/platform`: the same app runs on the local server or as a Claude artifact
-- `server`: Express server, file storage and the connection to Claude or OpenAI
+- `server`: Express server, file storage and the connection to OpenAI
 
 To use other models, copy `.env.example` to `.env` and change the model names.

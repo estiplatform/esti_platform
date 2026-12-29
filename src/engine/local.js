@@ -1,4 +1,4 @@
-// Work done by plain code, so Claude is only asked for what needs judgement.
+// Work done by plain code, so the AI is only asked for what needs judgement.
 import { num } from "./calc.js";
 const KINDS = [["takeoff", /take-?off|\bboq\b|bill of (quant|material)|quantities|\bestimate\b/i], ["contract", /\bccdc\b|general conditions|stipulated price contract|\bcontract\b/i], ["standard", /design requirements|technical standards|design (guide|manual|standard)|guidelines?\b/i], ["amendment", /\bamend(ment)?\b|\bsol amend\b|addend(um|a)/i], ["price form", /price (table|form)|pricing|bid form|schedule of (prices|quantities)/i], ["security", /\bsrcl\b|security req/i], ["invitation", /invitation|\bitt\b|\brfb\b|\brfp\b|\brft\b|instructions? to (bid|tender)/i], ["drawings", /drawing|\bdwgs?\b|\bplans?\b|\bifc\b|\bift\b/i], ["specifications", /\bspecs?\b|specification/i], ["report", /report|geotech|hazmat|hazardous|assessment|survey/i], ["form", /\bform\b|appendix|annex|certificat/i]];
 export function classify(name, pages) {
@@ -74,7 +74,7 @@ export function parseForm(wb) {
   });
   return best;
 }
-// A form line with a specification number becomes a work item without asking Claude.
+// A form line with a specification number becomes a work item without asking the AI.
 const UNITS = { "m": "M", "lm": "M", "l.m.": "M", "m²": "SM", "m2": "SM", "sq.m": "SM", "sm": "SM", "m³": "CM", "m3": "CM", "cm": "CM", "units": "EA", "unit": "EA", "each": "EA", "ea": "EA", "no": "EA", "lump sum": "LS", "ls": "LS", "kg": "KG", "tonne": "T", "t": "T", "hr": "HR", "hour": "HR", "day": "DAY" };
 export const unitOf = u => UNITS[String(u || "").toLowerCase().trim()] || String(u || "EA").toUpperCase().slice(0, 10);
 const waste = s => /remov|demol|cut|clean|connect|grout|dispos/i.test(s) ? 0 : /concrete/i.test(s) ? .05 : /pipe|tile|floor|drywall|duct/i.test(s) ? .1 : 0;

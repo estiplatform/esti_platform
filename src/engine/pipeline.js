@@ -86,7 +86,7 @@ export const run = {
 // Runs a few jobs side by side and stops at the first failure.
 async function one0(xs, width, fn) { let i = 0, err; await Promise.all(Array.from({ length: Math.min(width, xs.length) }, async () => { while (i < xs.length && !err) { const x = xs[i++]; try { await fn(x); } catch (e) { err ||= e; } } })); if (err) throw err; }
 
-// Turns Claude's marks into takeoff rows: positions on the page x scale = metres.
+// Turns the AI's marks into takeoff rows: positions on the page x scale = metres.
 export async function applyMarks(c, f, s, r) {
   const pg = await (await pdfOf(f)).getPage(s.p), v = pg.getViewport({ scale: 1 }); const { rows } = marksToRows(r, { w: v.width, h: v.height, cal: f.cal?.[s.p]?.k, ref: r.sheet.no || s.no || `${f.name.replace(/\.pdf$/i, "")} p.${s.p}`, src: { f: f.id, p: s.p, ai: true } }), out = new Map(); let k = c.nextN();
   for (const i of c.items()) if ((i.takeoff || []).some(x => x.src?.ai && x.src.f === f.id && x.src.p === s.p)) out.set(i.id, { ...i, takeoff: i.takeoff.filter(x => !(x.src?.ai && x.src.f === f.id && x.src.p === s.p)) });

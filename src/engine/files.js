@@ -58,7 +58,7 @@ export async function readRates(name, bytes) {
   }
   return out;
 }
-// Drawing sheet as pictures for Claude: the whole sheet, then enlarged parts.
+// Drawing sheet as pictures for the AI: the whole sheet, then enlarged parts.
 export async function sheetImages(f, page, max) {
   const doc = await pdfOf(f), pg = await doc.getPage(page), v1 = pg.getViewport({ scale: 1 });
   const shot = async (nx, ny, ix, iy, long) => {

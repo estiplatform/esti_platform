@@ -15,7 +15,6 @@
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0",
     "docx": "^8.5.0",
     "exceljs": "^4.4.0",
     "express": "^5.3.0",
