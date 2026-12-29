@@ -18,8 +18,12 @@ async function ask(input, { signal, images, webSearch, tier, onText } = {}) {
 }
 export const platform = {
   name: "local", saved: true, storesExcel: true, models: null,
-  async init() { try { const s = await (await api("status")).json(); this.models = s.models; Object.assign(this.ai, { ready: s.ai, images: s.ai ? 7 : 0, web: s.ai }); } catch (e) { this.saved = false; this.down = true; } },
-  async setKey(key) { const s = await (await api("key", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key }) })).json(); Object.assign(this.ai, { ready: s.ai, images: s.ai ? 7 : 0, web: s.ai }); return s.ai; },
+  provider: "anthropic", keys: {},
+  take(s) { Object.assign(this, { models: s.models, provider: s.provider, keys: s.keys }); Object.assign(this.ai, { ready: s.ai, images: s.ai ? 7 : 0, web: s.ai }); return s; },
+  async init() { try { this.take(await (await api("status")).json()); } catch { this.saved = false; this.down = true; } },
+  async setKey(key) { return this.take(await (await api("key", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key }) })).json()); },
+  async dropKey(p) { return this.take(await (await api("key?provider=" + p, { method: "DELETE" })).json()); },
+  async setProvider(provider) { return this.take(await (await api("provider", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ provider }) })).json()); },
   put: async (p, d) => { await send("PUT", p, d); change(p, (m, id) => m.set(id, { ...d, id })); }, patch: async (p, d) => { const x = await (await send("PATCH", p, d)).json(); change(p, (m, id) => m.set(id, { ...x, id })); }, del: async p => { await send("DELETE", p); change(p, (m, id) => m.delete(id)); },
   list: async c => (await api("db?c=" + encodeURIComponent(c))).json(),
   watch(c, next, error) { const s = { c, next }; subs.add(s); this.list(c).then(ds => { cache.set(c, new Map(ds.map(d => [d.id, d]))); fire(c); }).catch(e => error?.(e)); return () => subs.delete(s); },
